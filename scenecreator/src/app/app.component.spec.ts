@@ -14,16 +14,27 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'scenecreator' title`, () => {
+  it(`should have the 'Cozy Cabin Scene Creator' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('scenecreator');
+    expect(app.title).toEqual('Cozy Cabin Scene Creator');
   });
 
-  it('should render title', () => {
+  it('should render the scene creator heading', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, scenecreator');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Cozy Cabin Scene Creator');
+  });
+
+  it('should render fireplace assets in the preview', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const imageSources = Array.from(compiled.querySelectorAll('img')).map((img) => img.getAttribute('src') || '');
+
+    expect(imageSources.some((src) => src.includes('background.png'))).toBeTrue();
+    expect(imageSources.some((src) => src.includes('fireplace.png'))).toBeTrue();
+    expect(imageSources.some((src) => src.includes('fire-front.png'))).toBeTrue();
   });
 });
